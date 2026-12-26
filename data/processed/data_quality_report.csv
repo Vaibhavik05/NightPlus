@@ -1,0 +1,10 @@
+issue,rows_affected,fix,evidence
+UTC and IST timestamps mixed,102224,Added 5h30m to every 'Z' (legacy_pos) row before any hour or date logic,"Raw rows that look like 00:00-03:59: 31,298; after conversion: 34,000"
+Duplicate order rows,3702,Kept one row per order_id,"1,543 pairs were app vs legacy_pos copies of the same instant; 0 pairs disagreed after normalising; 17 of the duplicates were test rows already dropped"
+City spelling variants,102359,"Mapped 13 spellings to 4 cities (trim, lower-case, alias map)",Every mapped city matches the city of the order's store
+Test orders,917,Removed rows with is_test = True,All belong to customer C_TEST_QA at GMV of Rs 1
+Refunds stored as negative rows,10128,Moved to a refunds table and linked to the original via order_id without '-R',"10,005 unique refunds, 0 unlinked, 0 refunded above order value"
+Refund rows stamped 6h after the order,10005,Refunds are reported against the original order's time,"4,303 refunds would have landed in the wrong night/day bucket otherwise (2,946 are stamped at night)"
+Cancelled orders,8793,Excluded from delivered-order metrics,"8,661 unique cancellations kept separately"
+Missing delivery time,18921,Not imputed,All are refund or cancelled rows; delivered orders missing a time: 0
+Invalid values check,0,"Checked GMV <= 0, discount < 0 or > GMV, delivery time <= 0 on delivered orders",No further rows needed removal

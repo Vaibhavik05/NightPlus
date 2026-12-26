@@ -1,0 +1,6 @@
+stage,rows,removed_at_this_step
+Raw order rows,340249,0
+After removing test orders,339332,917
+After removing duplicates,335647,3685
+After moving out refund rows,325642,10005
+After moving out cancellations (clean delivered),316981,8661

@@ -1,0 +1,12 @@
+{
+  "raw_rows": 340249,
+  "utc_rows": 102224,
+  "legacy_rows": 102224,
+  "duplicates_removed": 3702,
+  "test_rows": 917,
+  "city_rows_fixed": 102359,
+  "city_variants": 13,
+  "refunds": 10005,
+  "cancelled": 8661,
+  "delivered": 316981
+}
